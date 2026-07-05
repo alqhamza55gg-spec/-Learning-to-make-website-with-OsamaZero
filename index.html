@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning to make website with OsamaZero</title>
+  <meta name="description" content="Learn web development the OsamaZero way — a modern dark, glassmorphism learning dashboard tracking your Elzero Web School progress." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Ambient gradient blobs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <!-- ============== AUTH SCREEN ============== -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card glass">
+      <div class="brand-mark">
+        <div class="logo-badge">
+          <span class="logo-o">O</span>
+          <span class="logo-zero">0</span>
+        </div>
+        <h1>OsamaZero</h1>
+        <p>Learning to make website with OsamaZero</p>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="login" role="tab">Login</button>
+        <button class="tab" data-tab="signup" role="tab">Sign up</button>
+      </div>
+
+      <form id="loginForm" class="auth-form active" autocomplete="on">
+        <label>
+          <span>Username or Email</span>
+          <input type="text" name="identifier" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" required minlength="6" placeholder="••••••••" />
+        </label>
+        <button type="submit" class="btn btn-primary">Login</button>
+        <p class="form-msg" id="loginMsg"></p>
+      </form>
+
+      <form id="signupForm" class="auth-form" autocomplete="on">
+        <label>
+          <span>Full Name</span>
+          <input type="text" name="fullName" required placeholder="Osama Ali" />
+        </label>
+        <label>
+          <span>Username</span>
+          <input type="text" name="username" required minlength="3" placeholder="osamazero" />
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" name="email" required placeholder="you@example.com" />
+        </label>
+        <label>
+          <span>Phone Number</span>
+          <input type="tel" name="phone" required placeholder="01000000000" />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" name="password" required minlength="6" placeholder="At least 6 characters" />
+        </label>
+        <button type="submit" class="btn btn-primary">Create account</button>
+        <p class="form-msg" id="signupMsg"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============== APP SHELL ============== -->
+  <section id="appShell" class="app-shell hidden">
+    <nav class="navbar glass">
+      <div class="nav-left">
+        <button class="icon-btn" id="logoutBtn" title="Logout">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Logout</span>
+        </button>
+        <button class="avatar-btn" id="navAvatarBtn" title="Profile">
+          <img id="navAvatar" alt="avatar" />
+        </button>
+      </div>
+
+      <div class="nav-brand">
+        <div class="logo-badge sm">
+          <span class="logo-o">O</span>
+          <span class="logo-zero">0</span>
+        </div>
+        <span class="brand-text">OsamaZero</span>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="courses">Courses</button>
+        <button class="nav-link" data-view="settings">Settings</button>
+        <button class="nav-link" data-view="contact">Contact</button>
+      </div>
+    </nav>
+
+    <main class="main-wrap">
+      <!-- Dashboard -->
+      <section class="view active" data-view="dashboard">
+        <header class="view-header">
+          <div>
+            <h2>Welcome back, <span id="greetName">friend</span></h2>
+            <p class="muted">Keep the streak alive — small steps every day.</p>
+          </div>
+        </header>
+
+        <div class="stats-grid">
+          <div class="stat-card glass">
+            <div class="stat-icon">📚</div>
+            <div>
+              <p class="stat-label">Courses Completed</p>
+              <h3 id="statCourses">0<span>/0</span></h3>
+            </div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-icon">🎯</div>
+            <div>
+              <p class="stat-label">Lessons Completed</p>
+              <h3 id="statLessons">0<span>/0</span></h3>
+            </div>
+          </div>
+          <div class="stat-card glass">
+            <div class="stat-icon">⚡</div>
+            <div>
+              <p class="stat-label">Overall Progress</p>
+              <h3 id="statPercent">0%</h3>
+              <div class="progress"><div class="bar" id="statBar"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <h3>Continue Learning</h3>
+        </div>
+        <div class="continue-grid" id="continueGrid"></div>
+      </section>
+
+      <!-- Courses -->
+      <section class="view" data-view="courses">
+        <header class="view-header">
+          <div>
+            <h2>Elzero Web School Tracks</h2>
+            <p class="muted">Curated learning paths — check off lessons as you finish them.</p>
+          </div>
+        </header>
+        <div class="courses-grid" id="coursesGrid"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="view" data-view="settings">
+        <header class="view-header">
+          <div>
+            <h2>Profile Settings</h2>
+            <p class="muted">Update your details. Changes save locally on this device.</p>
+          </div>
+        </header>
+
+        <div class="settings-grid">
+          <div class="glass settings-card">
+            <div class="avatar-editor">
+              <img id="settingsAvatar" alt="avatar" />
+              <div>
+                <label class="btn btn-ghost">
+                  Upload avatar
+                  <input type="file" id="avatarInput" accept="image/*" hidden />
+                </label>
+                <button class="btn btn-ghost" id="removeAvatarBtn">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <form class="glass settings-card" id="profileForm">
+            <label>
+              <span>Full Name</span>
+              <input type="text" name="fullName" required />
+            </label>
+            <label>
+              <span>Username</span>
+              <input type="text" name="username" required />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" name="email" required />
+            </label>
+            <label>
+              <span>Phone Number</span>
+              <input type="tel" name="phone" required />
+            </label>
+            <label>
+              <span>New Password <em>(leave empty to keep current)</em></span>
+              <input type="password" name="password" minlength="6" placeholder="••••••••" />
+            </label>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <p class="form-msg" id="profileMsg"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section class="view" data-view="contact">
+        <header class="view-header">
+          <div>
+            <h2>Contact OsamaZero</h2>
+            <p class="muted">Reach out anytime — happy to help you on your journey.</p>
+          </div>
+        </header>
+        <div class="contact-grid">
+          <a href="tel:01022317002" class="glass contact-card">
+            <div class="contact-icon">📞</div>
+            <div>
+              <p class="muted">Phone</p>
+              <h3>01022317002</h3>
+            </div>
+          </a>
+          <a href="mailto:alqhamza35@gmail.com" class="glass contact-card">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <p class="muted">Email</p>
+              <h3>alqhamza35@gmail.com</h3>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
